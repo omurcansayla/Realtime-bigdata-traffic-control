@@ -1,0 +1,201 @@
+name: realtime-traffic
+
+services:
+  kafka:
+    image: apache/kafka:4.4.0@sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f
+    ports:
+      - '127.0.0.1:${KAFKA_HOST_PORT:-9092}:9092'
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_LISTENERS: CONTROLLER://:29093,INTERNAL://:19092,HOST://:9092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:19092,HOST://127.0.0.1:${KAFKA_HOST_PORT:-9092}
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: [CMD, /opt/kafka/bin/kafka-topics.sh, --bootstrap-server, 'localhost:19092', --list]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 30s
+
+  spark-master:
+    image: spark:latest@sha256:69133d4a49a58b1e2738b24788ee885f6b9b6dd2388ff1b613ad1edde6a9b6d5
+    command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.master.Master, --host, spark-master, --port, '7077', --webui-port, '8080']
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+    ports:
+      - '127.0.0.1:${SPARK_UI_PORT:-8080}:8080'
+    volumes:
+      - ./spark_streaming:/opt/traffic/spark_streaming:ro
+    healthcheck:
+      test: [CMD, python3, -c, 'import urllib.request; urllib.request.urlopen("http://localhost:8080/json/", timeout=5).close()']
+      interval: 10s
+      timeout: 8s
+      retries: 8
+      start_period: 20s
+
+  spark-worker:
+    image: spark:latest@sha256:69133d4a49a58b1e2738b24788ee885f6b9b6dd2388ff1b613ad1edde6a9b6d5
+    command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.worker.Worker, --host, spark-worker, --cores, '${SPARK_WORKER_CORES:-2}', --memory, '${SPARK_WORKER_MEMORY:-2g}', 'spark://spark-master:7077']
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    volumes:
+      - ./spark_streaming:/opt/traffic/spark_streaming:ro
+    healthcheck:
+      test: [CMD, python3, -c, 'import json, urllib.request; data=json.load(urllib.request.urlopen("http://spark-master:8080/json/", timeout=5)); assert any(w["state"] == "ALIVE" for w in data["workers"])']
+      interval: 10s
+      timeout: 8s
+      retries: 8
+      start_period: 20s
+
+  clickhouse:
+    image: clickhouse:latest@sha256:a86b162ffa6a5d8f2c4da23ef42dcad184cf2cd34c7d82796bc267ea318effd5
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-traffic}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-traffic}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?Set CLICKHOUSE_PASSWORD in .env}
+    ports:
+      - '127.0.0.1:${CLICKHOUSE_HTTP_PORT:-8123}:8123'
+      - '127.0.0.1:${CLICKHOUSE_NATIVE_PORT:-9000}:9000'
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: [CMD-SHELL, 'clickhouse-client --user "$$CLICKHOUSE_USER" --password "$$CLICKHOUSE_PASSWORD" --database "$$CLICKHOUSE_DB" --query "SELECT 1"']
+      interval: 10s
+      timeout: 8s
+      retries: 8
+      start_period: 30s
+
+  grafana:
+    image: grafana/grafana:latest@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_PLUGINS_PREINSTALL_SYNC: grafana-clickhouse-datasource@4.25.0
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-traffic}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-traffic}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?Set CLICKHOUSE_PASSWORD in .env}
+    ports:
+      - '127.0.0.1:${GRAFANA_PORT:-3000}:3000'
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://localhost:3000/api/health']
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 45s
+
+  kafka-init:
+    image: apache/kafka:4.4.0@sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        for topic in traffic.raw traffic.metrics traffic.commands; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:19092 --create --if-not-exists --partitions 1 --replication-factor 1 --topic "$$topic"
+        done
+
+  spark-stream:
+    image: spark:latest@sha256:69133d4a49a58b1e2738b24788ee885f6b9b6dd2388ff1b613ad1edde6a9b6d5
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - spark://spark-master:7077
+      - --conf
+      - spark.driver.host=spark-stream
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.executor.memory=1g
+      - --conf
+      - spark.sql.shuffle.partitions=2
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0
+      - /opt/traffic/spark_streaming/stream.py
+    environment:
+      KAFKA_BOOTSTRAP: kafka:19092
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-traffic}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-traffic}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CHECKPOINT: /opt/spark/work-dir/checkpoint
+    volumes:
+      - ./:/opt/traffic:ro
+      - spark_checkpoint:/opt/spark/work-dir
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      spark-worker:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    restart: on-failure
+
+  decision-service:
+    build: .
+    command: [python, -m, decision_service.service]
+    environment:
+      KAFKA_BOOTSTRAP: kafka:19092
+    volumes:
+      - ./models:/opt/traffic/models:ro
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    restart: on-failure
+
+  producer:
+    build: .
+    profiles: [demo]
+    entrypoint: [python, -m, producer.live]
+    command: [--scenario, S2, --algorithm, threshold, --duration, '600']
+    environment:
+      KAFKA_BOOTSTRAP: kafka:19092
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-traffic}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-traffic}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    depends_on:
+      spark-stream:
+        condition: service_started
+      decision-service:
+        condition: service_started
+      clickhouse:
+        condition: service_healthy
+
+volumes:
+  kafka_data:
+  clickhouse_data:
+  grafana_data:
+  spark_checkpoint:

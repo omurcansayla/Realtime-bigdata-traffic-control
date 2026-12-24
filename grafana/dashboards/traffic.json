@@ -1,0 +1,371 @@
+{
+  "uid": "traffic-control",
+  "title": "Bağdat Caddesi Trafik Kontrolü",
+  "schemaVersion": 39,
+  "version": 4,
+  "refresh": "5s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Kavşakların güncel durumu",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT junction AS Kavsak, round(queue,2) AS Kuyruk, round(wait,2) AS Bekleme, round(speed,2) AS Hiz, round(occupancy,2) AS Doluluk, multiIf(greatest(main_queue,side_queue)>=12,'Yüksek',greatest(main_queue,side_queue)>5,'Orta','Düşük') AS Yogunluk, multiIf(plan=0,'Yan yol',plan=1,'Dengeli','Ana yol') AS Plan FROM traffic_metrics FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1) AND window_end=(SELECT max(window_end) FROM traffic_metrics WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1)) ORDER BY junction",
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Kuyruk uzunluğu (araç)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(processed_at_ms)) AS time, junction, queue FROM traffic_metrics FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1) ORDER BY time",
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "Ortalama bekleme (s)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 6,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(processed_at_ms)) AS time,junction,wait FROM traffic_metrics FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1) ORDER BY time",
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 4,
+      "title": "Kontrol kararları ve alım gecikmesi",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT window_end AS Simulasyon_s,junction,multiIf(previous_plan=0,'Yan yol',previous_plan=1,'Dengeli','Ana yol') AS Uygulanan,multiIf(selected_plan=0,'Yan yol',selected_plan=1,'Dengeli','Ana yol') AS Secilen,latency_ms FROM control_events FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1) ORDER BY window_end DESC,junction",
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "title": "Kararın üreticiden alınmasına kadar gecikme (ms)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(received_at_ms)) AS time, avg(latency_ms) AS latency_ms FROM control_events FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1) GROUP BY time ORDER BY time",
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "title": "Spark işleme hızı (kayıt/sn)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(processed_at_ms)) AS time, avg(records_per_second) AS records_per_second FROM traffic_metrics FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1) GROUP BY time ORDER BY time",
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "title": "Deney sonuçları",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 23,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT scenario,algorithm,seed,arrived,unfinished,round(wait,2) AS wait_s,round(queue,2) AS queue,round(travel_time,2) AS travel_s,round(throughput,2) AS throughput,round(co2_kg,2) AS co2_kg FROM run_summaries FINAL ORDER BY scenario,algorithm,seed",
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "title": "Kararın fiilen uygulanmasına kadar gecikme (ms)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 31,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(applied_at_ms)) AS time, junction, application_latency_ms FROM plan_applications FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1) ORDER BY time",
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 9,
+      "title": "Veri akışının sürekliliği",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 31,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT junction, count() AS received_windows, intDiv(max(window_end)+29,30) AS expected_windows, expected_windows-received_windows AS missing_windows FROM traffic_metrics FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1) GROUP BY junction ORDER BY junction",
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 10,
+      "title": "Kavşaklarda uygulanan sinyal planları",
+      "type": "state-timeline",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(max(processed_at_ms))) AS time,\nanyIf(plan,junction='K1') AS K1, anyIf(plan,junction='K2') AS K2, anyIf(plan,junction='K3') AS K3\nFROM traffic_metrics FINAL WHERE run_id=(SELECT run_id FROM traffic_metrics ORDER BY processed_at_ms DESC LIMIT 1)\nGROUP BY window_end HAVING uniqExact(junction)=3 ORDER BY time",
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Yan yol",
+                  "color": "orange",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Dengeli",
+                  "color": "blue",
+                  "index": 1
+                },
+                "2": {
+                  "text": "Ana yol",
+                  "color": "green",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "alignValue": "center",
+        "rowHeight": 0.8
+      }
+    }
+  ]
+}

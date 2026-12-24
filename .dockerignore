@@ -1,0 +1,13 @@
+.venv
+.git
+.env
+__pycache__
+**/__pycache__
+results
+sumo_network/selected_area
+output
+tmp
+*.md
+sumo_network/bagdat_caddesi/edgeData.xml
+sumo_network/bagdat_caddesi/stats.xml
+sumo_network/bagdat_caddesi/tripinfos.xml
