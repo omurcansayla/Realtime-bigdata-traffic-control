@@ -1,0 +1,1196 @@
+{
+  "runs": [
+    {
+      "summary": {
+        "run_id": "87c089b993eb4819b1d9e09fcefd6fad",
+        "scenario": "S1",
+        "algorithm": "fixed",
+        "seed": 42,
+        "arrived": 726,
+        "departed": 726,
+        "unfinished": 0,
+        "scheduled": 726,
+        "undeparted": 0,
+        "wait": 39.76170798898072,
+        "travel_time": 143.71625344352617,
+        "stops": 1.9641873278236914,
+        "time_loss": 62.73767217630854,
+        "speed": 7.670675113573195,
+        "throughput": 1244.5714285714287,
+        "teleports": 0,
+        "queue": 4.407619047619048,
+        "co2_kg": 278.91655109
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 559.43
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 559.43
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 559.43
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1742.63,
+        "p95_ms": 3494,
+        "max_ms": 5253,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 559.43
+      }
+    },
+    {
+      "summary": {
+        "run_id": "f0c7613e17da4379a8f4cfe82d3e8b87",
+        "scenario": "S1",
+        "algorithm": "threshold",
+        "seed": 42,
+        "arrived": 726,
+        "departed": 726,
+        "unfinished": 0,
+        "scheduled": 726,
+        "undeparted": 0,
+        "wait": 39.76170798898072,
+        "travel_time": 143.71625344352617,
+        "stops": 1.9641873278236914,
+        "time_loss": 62.73767217630854,
+        "speed": 7.670675113573195,
+        "throughput": 1244.5714285714287,
+        "teleports": 0,
+        "queue": 4.407619047619048,
+        "co2_kg": 278.91655109
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 477.06
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 477.06
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 477.06
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1723.99,
+        "p95_ms": 3306,
+        "max_ms": 4602,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 477.06
+      }
+    },
+    {
+      "summary": {
+        "run_id": "38845a2a2c1d48dd96ff3ba0549f676a",
+        "scenario": "S1",
+        "algorithm": "fixed",
+        "seed": 43,
+        "arrived": 700,
+        "departed": 700,
+        "unfinished": 0,
+        "scheduled": 700,
+        "undeparted": 0,
+        "wait": 40.22714285714286,
+        "travel_time": 142.78142857142856,
+        "stops": 1.9542857142857142,
+        "time_loss": 62.61555714285714,
+        "speed": 7.67283570292255,
+        "throughput": 1200,
+        "teleports": 0,
+        "queue": 4.376825396825397,
+        "co2_kg": 267.83303481999997
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 615.64
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 615.64
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 615.64
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1611.94,
+        "p95_ms": 3388,
+        "max_ms": 4699,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 615.64
+      }
+    },
+    {
+      "summary": {
+        "run_id": "219a3bc13d1149d7bed402f785be325d",
+        "scenario": "S1",
+        "algorithm": "threshold",
+        "seed": 43,
+        "arrived": 700,
+        "departed": 700,
+        "unfinished": 0,
+        "scheduled": 700,
+        "undeparted": 0,
+        "wait": 40.22714285714286,
+        "travel_time": 142.78142857142856,
+        "stops": 1.9542857142857142,
+        "time_loss": 62.61555714285714,
+        "speed": 7.67283570292255,
+        "throughput": 1200,
+        "teleports": 0,
+        "queue": 4.376825396825397,
+        "co2_kg": 267.83303481999997
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 580.42
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 580.42
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 580.42
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1670.81,
+        "p95_ms": 3438,
+        "max_ms": 4668,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 580.42
+      }
+    },
+    {
+      "summary": {
+        "run_id": "f1ee036f273145588b7c21a62c8b06af",
+        "scenario": "S1",
+        "algorithm": "fixed",
+        "seed": 44,
+        "arrived": 716,
+        "departed": 716,
+        "unfinished": 0,
+        "scheduled": 716,
+        "undeparted": 0,
+        "wait": 38.273743016759774,
+        "travel_time": 141.19553072625698,
+        "stops": 1.8868715083798884,
+        "time_loss": 60.391606145251394,
+        "speed": 7.800972343119411,
+        "throughput": 1227.4285714285713,
+        "teleports": 0,
+        "queue": 4.245238095238095,
+        "co2_kg": 270.23545235
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 604.18
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 604.18
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 604.18
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1707.66,
+        "p95_ms": 3338,
+        "max_ms": 5058,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 604.18
+      }
+    },
+    {
+      "summary": {
+        "run_id": "00f33a7b512849ebad0c69ac18d29efa",
+        "scenario": "S1",
+        "algorithm": "threshold",
+        "seed": 44,
+        "arrived": 716,
+        "departed": 716,
+        "unfinished": 0,
+        "scheduled": 716,
+        "undeparted": 0,
+        "wait": 38.273743016759774,
+        "travel_time": 141.19553072625698,
+        "stops": 1.8868715083798884,
+        "time_loss": 60.391606145251394,
+        "speed": 7.800972343119411,
+        "throughput": 1227.4285714285713,
+        "teleports": 0,
+        "queue": 4.245238095238095,
+        "co2_kg": 270.23545235
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 414.63
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 414.63
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 414.63
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1730.66,
+        "p95_ms": 3459,
+        "max_ms": 4644,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 414.63
+      }
+    },
+    {
+      "summary": {
+        "run_id": "0fbbb956e4364cbfa64db4879123f2a9",
+        "scenario": "S2",
+        "algorithm": "fixed",
+        "seed": 42,
+        "arrived": 1050,
+        "departed": 1050,
+        "unfinished": 0,
+        "scheduled": 1050,
+        "undeparted": 0,
+        "wait": 48.645714285714284,
+        "travel_time": 160.59333333333333,
+        "stops": 2.3295238095238093,
+        "time_loss": 77.81923809523809,
+        "speed": 7.029003516720731,
+        "throughput": 1800,
+        "teleports": 0,
+        "queue": 7.2687301587301585,
+        "co2_kg": 447.96886849000003
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 517.4
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 517.4
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 517.4
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1489.07,
+        "p95_ms": 2184,
+        "max_ms": 3239,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 517.4
+      }
+    },
+    {
+      "summary": {
+        "run_id": "022102c4af8e4b32acbc237e44ad4171",
+        "scenario": "S2",
+        "algorithm": "threshold",
+        "seed": 42,
+        "arrived": 1050,
+        "departed": 1050,
+        "unfinished": 0,
+        "scheduled": 1050,
+        "undeparted": 0,
+        "wait": 55.23428571428571,
+        "travel_time": 166.26761904761904,
+        "stops": 2.2685714285714287,
+        "time_loss": 83.49819047619049,
+        "speed": 6.789121725731895,
+        "throughput": 1800,
+        "teleports": 0,
+        "queue": 7.746190476190476,
+        "co2_kg": 463.59617858999997
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 498.03
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 498.03
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 498.03
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1491.19,
+        "p95_ms": 2149,
+        "max_ms": 2571,
+        "changed_decisions": 7
+      },
+      "plan_applications": {
+        "applied_changes": 6,
+        "mean_ms": 3145.33,
+        "max_ms": 4511
+      },
+      "spark": {
+        "mean_batch_records_s": 498.03
+      }
+    },
+    {
+      "summary": {
+        "run_id": "57dce42f312247c39e7e3e498928654f",
+        "scenario": "S2",
+        "algorithm": "fixed",
+        "seed": 43,
+        "arrived": 1036,
+        "departed": 1036,
+        "unfinished": 0,
+        "scheduled": 1036,
+        "undeparted": 0,
+        "wait": 47.22007722007722,
+        "travel_time": 158.13706563706563,
+        "stops": 2.30984555984556,
+        "time_loss": 75.77071428571429,
+        "speed": 7.117387230665934,
+        "throughput": 1776,
+        "teleports": 0,
+        "queue": 6.89920634920635,
+        "co2_kg": 436.18573757
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 524.48
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 524.48
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 524.48
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1437.17,
+        "p95_ms": 2151,
+        "max_ms": 2479,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 524.48
+      }
+    },
+    {
+      "summary": {
+        "run_id": "a7aca260e0424dd395ab4b10311a42fe",
+        "scenario": "S2",
+        "algorithm": "threshold",
+        "seed": 43,
+        "arrived": 1036,
+        "departed": 1036,
+        "unfinished": 0,
+        "scheduled": 1036,
+        "undeparted": 0,
+        "wait": 47.73552123552123,
+        "travel_time": 157.63899613899613,
+        "stops": 2.2133204633204633,
+        "time_loss": 75.26666988416989,
+        "speed": 7.139875026023489,
+        "throughput": 1776,
+        "teleports": 0,
+        "queue": 6.364444444444445,
+        "co2_kg": 433.73539736000004
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 503.42
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 503.42
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 503.42
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1400.44,
+        "p95_ms": 2060,
+        "max_ms": 2443,
+        "changed_decisions": 10
+      },
+      "plan_applications": {
+        "applied_changes": 8,
+        "mean_ms": 2700.38,
+        "max_ms": 4580
+      },
+      "spark": {
+        "mean_batch_records_s": 503.42
+      }
+    },
+    {
+      "summary": {
+        "run_id": "43dd558b64c04248a63cfc23bf013afa",
+        "scenario": "S2",
+        "algorithm": "fixed",
+        "seed": 44,
+        "arrived": 1069,
+        "departed": 1069,
+        "unfinished": 0,
+        "scheduled": 1069,
+        "undeparted": 0,
+        "wait": 51.21047708138447,
+        "travel_time": 164.2198316183349,
+        "stops": 2.3910196445275957,
+        "time_loss": 81.20768007483629,
+        "speed": 6.88123434215698,
+        "throughput": 1832.5714285714287,
+        "teleports": 0,
+        "queue": 7.740317460317461,
+        "co2_kg": 465.28932089999995
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 528.69
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 528.69
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 528.69
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1450.26,
+        "p95_ms": 2253,
+        "max_ms": 2526,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 528.69
+      }
+    },
+    {
+      "summary": {
+        "run_id": "7f9d6488fe064afd8fdc858e245b6716",
+        "scenario": "S2",
+        "algorithm": "threshold",
+        "seed": 44,
+        "arrived": 1069,
+        "departed": 1069,
+        "unfinished": 0,
+        "scheduled": 1069,
+        "undeparted": 0,
+        "wait": 56.68568755846586,
+        "travel_time": 168.71468662301217,
+        "stops": 2.291861552853134,
+        "time_loss": 85.72148737137512,
+        "speed": 6.697906196633325,
+        "throughput": 1832.5714285714287,
+        "teleports": 0,
+        "queue": 8.022222222222222,
+        "co2_kg": 477.72164427999996
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 498.75
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 498.75
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 498.75
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1463.37,
+        "p95_ms": 2118,
+        "max_ms": 2665,
+        "changed_decisions": 9
+      },
+      "plan_applications": {
+        "applied_changes": 8,
+        "mean_ms": 2677,
+        "max_ms": 4347
+      },
+      "spark": {
+        "mean_batch_records_s": 498.75
+      }
+    },
+    {
+      "summary": {
+        "run_id": "437e79d4b7df42f4a803524c664e0c78",
+        "scenario": "S3",
+        "algorithm": "fixed",
+        "seed": 42,
+        "arrived": 726,
+        "departed": 726,
+        "unfinished": 0,
+        "scheduled": 726,
+        "undeparted": 0,
+        "wait": 39.1900826446281,
+        "travel_time": 143.84022038567494,
+        "stops": 1.9889807162534436,
+        "time_loss": 62.871639118457296,
+        "speed": 7.664064235645612,
+        "throughput": 1244.5714285714287,
+        "teleports": 0,
+        "queue": 4.36,
+        "co2_kg": 280.20308776999997
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 689.11
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 689.11
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 689.11
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1333.8,
+        "p95_ms": 1779,
+        "max_ms": 2251,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 689.11
+      }
+    },
+    {
+      "summary": {
+        "run_id": "47699515c98445b0b9468353d82a3961",
+        "scenario": "S3",
+        "algorithm": "threshold",
+        "seed": 42,
+        "arrived": 726,
+        "departed": 726,
+        "unfinished": 0,
+        "scheduled": 726,
+        "undeparted": 0,
+        "wait": 39.1900826446281,
+        "travel_time": 143.84022038567494,
+        "stops": 1.9889807162534436,
+        "time_loss": 62.871639118457296,
+        "speed": 7.664064235645612,
+        "throughput": 1244.5714285714287,
+        "teleports": 0,
+        "queue": 4.36,
+        "co2_kg": 280.20308776999997
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 785.26
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 785.26
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 785.26
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1332.67,
+        "p95_ms": 1901,
+        "max_ms": 2110,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 785.26
+      }
+    },
+    {
+      "summary": {
+        "run_id": "4e9ae60b4b594d51ac9716693dbb634e",
+        "scenario": "S3",
+        "algorithm": "fixed",
+        "seed": 43,
+        "arrived": 700,
+        "departed": 700,
+        "unfinished": 0,
+        "scheduled": 700,
+        "undeparted": 0,
+        "wait": 39.37428571428571,
+        "travel_time": 143.12142857142857,
+        "stops": 2.0171428571428573,
+        "time_loss": 62.94575714285714,
+        "speed": 7.654608075061137,
+        "throughput": 1200,
+        "teleports": 0,
+        "queue": 4.291746031746031,
+        "co2_kg": 269.02178155
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 673.26
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 673.26
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 673.26
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1326.8,
+        "p95_ms": 1751,
+        "max_ms": 2600,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 673.26
+      }
+    },
+    {
+      "summary": {
+        "run_id": "1789a4fb8d84442ab67ad58ead9b872d",
+        "scenario": "S3",
+        "algorithm": "threshold",
+        "seed": 43,
+        "arrived": 700,
+        "departed": 700,
+        "unfinished": 0,
+        "scheduled": 700,
+        "undeparted": 0,
+        "wait": 39.37428571428571,
+        "travel_time": 143.12142857142857,
+        "stops": 2.0171428571428573,
+        "time_loss": 62.94575714285714,
+        "speed": 7.654608075061137,
+        "throughput": 1200,
+        "teleports": 0,
+        "queue": 4.291746031746031,
+        "co2_kg": 269.02178155
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 663.37
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 663.37
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 663.37
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1325.19,
+        "p95_ms": 1788,
+        "max_ms": 2056,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 663.37
+      }
+    },
+    {
+      "summary": {
+        "run_id": "e7e998a16e0b425e8d278bf5f55e9fdc",
+        "scenario": "S3",
+        "algorithm": "fixed",
+        "seed": 44,
+        "arrived": 716,
+        "departed": 716,
+        "unfinished": 0,
+        "scheduled": 716,
+        "undeparted": 0,
+        "wait": 37.523743016759774,
+        "travel_time": 141.7122905027933,
+        "stops": 1.9385474860335195,
+        "time_loss": 60.92152234636871,
+        "speed": 7.7725257721798435,
+        "throughput": 1227.4285714285713,
+        "teleports": 0,
+        "queue": 4.180634920634921,
+        "co2_kg": 272.41260916000004
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 785.26
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 785.26
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 785.26
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1356.46,
+        "p95_ms": 1904,
+        "max_ms": 2136,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 785.26
+      }
+    },
+    {
+      "summary": {
+        "run_id": "b9e4fd8b18e44fc9b16fe5aaa1b66067",
+        "scenario": "S3",
+        "algorithm": "threshold",
+        "seed": 44,
+        "arrived": 716,
+        "departed": 716,
+        "unfinished": 0,
+        "scheduled": 716,
+        "undeparted": 0,
+        "wait": 37.523743016759774,
+        "travel_time": 141.7122905027933,
+        "stops": 1.9385474860335195,
+        "time_loss": 60.92152234636871,
+        "speed": 7.7725257721798435,
+        "throughput": 1227.4285714285713,
+        "teleports": 0,
+        "queue": 4.180634920634921,
+        "co2_kg": 272.41260916000004
+      },
+      "windows": [
+        {
+          "junction": "K1",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 799.18
+        },
+        {
+          "junction": "K2",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 799.18
+        },
+        {
+          "junction": "K3",
+          "windows": 70,
+          "end": 2100,
+          "samples": 2100,
+          "processing_records_s": 799.18
+        }
+      ],
+      "expected_windows": 70,
+      "continuity": true,
+      "command_latency": {
+        "command_records": 210,
+        "mean_ms": 1301.57,
+        "p95_ms": 1896,
+        "max_ms": 2076,
+        "changed_decisions": 0
+      },
+      "plan_applications": {
+        "applied_changes": 0,
+        "mean_ms": null,
+        "max_ms": null
+      },
+      "spark": {
+        "mean_batch_records_s": 799.18
+      }
+    }
+  ],
+  "system": {
+    "command_latency": {
+      "decision_windows": 1260,
+      "mean_ms": 1494.2,
+      "p95_ms": 2571,
+      "max_ms": 5253
+    },
+    "spark": {
+      "batches": 388,
+      "avg_processing_records_s": 511.48,
+      "records": 113400,
+      "elapsed_s": 490.182,
+      "end_to_end_records_s": 231.34
+    },
+    "plan_applications": {
+      "applied_changes": 22,
+      "mean_ms": 2813.23,
+      "max_ms": 4580
+    }
+  },
+  "grafana": {
+    "title": "Bağdat Caddesi Trafik Kontrolü",
+    "datasource_status": "OK",
+    "panels": [
+      {
+        "panel": "Kavşakların güncel durumu",
+        "rows": 3,
+        "ok": true
+      },
+      {
+        "panel": "Kuyruk uzunluğu (araç)",
+        "rows": 210,
+        "ok": true
+      },
+      {
+        "panel": "Ortalama bekleme (s)",
+        "rows": 210,
+        "ok": true
+      },
+      {
+        "panel": "Kontrol kararları ve alım gecikmesi",
+        "rows": 210,
+        "ok": true
+      },
+      {
+        "panel": "Kararın üreticiden alınmasına kadar gecikme (ms)",
+        "rows": 70,
+        "ok": true
+      },
+      {
+        "panel": "Spark işleme hızı (kayıt/sn)",
+        "rows": 70,
+        "ok": true
+      },
+      {
+        "panel": "Deney sonuçları",
+        "rows": 20,
+        "ok": true
+      },
+      {
+        "panel": "Kararın fiilen uygulanmasına kadar gecikme (ms)",
+        "rows": 0,
+        "ok": true
+      },
+      {
+        "panel": "Veri akışının sürekliliği",
+        "rows": 3,
+        "ok": true
+      },
+      {
+        "panel": "Kavşaklarda uygulanan sinyal planları",
+        "rows": 70,
+        "ok": true
+      }
+    ]
+  }
+}

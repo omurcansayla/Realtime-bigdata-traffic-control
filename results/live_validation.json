@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "run_id": "481b1f453e194fb98021e8888c7b11c8",
+    "scenario": "S2",
+    "algorithm": "threshold",
+    "seed": 42,
+    "arrived": 350,
+    "departed": 350,
+    "unfinished": 0,
+    "scheduled": 350,
+    "undeparted": 0,
+    "wait": 48.668571428571425,
+    "travel_time": 158.75142857142856,
+    "stops": 2.3,
+    "time_loss": 76.62028571428571,
+    "speed": 7.083585479545741,
+    "throughput": 1400,
+    "teleports": 0,
+    "queue": 5.531851851851852,
+    "co2_kg": 148.00572927000002
+  },
+  "windows": [
+    {
+      "junction": "K1",
+      "windows": 30,
+      "end": 900,
+      "samples": 900,
+      "processing_records_s": 90.06
+    },
+    {
+      "junction": "K2",
+      "windows": 30,
+      "end": 900,
+      "samples": 900,
+      "processing_records_s": 90.06
+    },
+    {
+      "junction": "K3",
+      "windows": 30,
+      "end": 900,
+      "samples": 900,
+      "processing_records_s": 90.06
+    }
+  ],
+  "expected_windows": 30,
+  "continuity": true,
+  "command_latency": {
+    "command_records": 90,
+    "mean_ms": 2617.3,
+    "p95_ms": 2712,
+    "max_ms": 25260,
+    "changed_decisions": 8
+  },
+  "plan_applications": {
+    "applied_changes": 6,
+    "mean_ms": 2835.83,
+    "max_ms": 3787
+  },
+  "spark": {
+    "mean_batch_records_s": 90.06
+  },
+  "grafana": {
+    "title": "Bağdat Caddesi Trafik Kontrolü",
+    "datasource_status": "OK",
+    "panels": [
+      {
+        "panel": "Kavşakların güncel durumu",
+        "rows": 3,
+        "ok": true
+      },
+      {
+        "panel": "Kuyruk uzunluğu (araç)",
+        "rows": 51,
+        "ok": true
+      },
+      {
+        "panel": "Ortalama bekleme (s)",
+        "rows": 51,
+        "ok": true
+      },
+      {
+        "panel": "Kontrol kararları ve alım gecikmesi",
+        "rows": 51,
+        "ok": true
+      },
+      {
+        "panel": "Kararın üreticiden alınmasına kadar gecikme (ms)",
+        "rows": 17,
+        "ok": true
+      },
+      {
+        "panel": "Spark işleme hızı (kayıt/sn)",
+        "rows": 17,
+        "ok": true
+      },
+      {
+        "panel": "Deney sonuçları",
+        "rows": 2,
+        "ok": true
+      },
+      {
+        "panel": "Kararın fiilen uygulanmasına kadar gecikme (ms)",
+        "rows": 0,
+        "ok": true
+      },
+      {
+        "panel": "Veri akışının sürekliliği",
+        "rows": 3,
+        "ok": true
+      }
+    ]
+  }
+}
