@@ -1,0 +1,65 @@
+{
+  "network": "sumo_network/bagdat_caddesi/fixed.net.xml.gz",
+  "duration": 1800,
+  "drain": 300,
+  "window": 30,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "junctions": [
+    {
+      "id": "2437124290",
+      "name": "K1",
+      "main": "549560880#0"
+    },
+    {
+      "id": "254013260",
+      "name": "K2",
+      "main": "549560880#4"
+    },
+    {
+      "id": "cluster_13058087535_254013279",
+      "name": "K3",
+      "main": "1081579824#0"
+    }
+  ],
+  "demand": [
+    {
+      "from": "549560880#0",
+      "to": "712255014#1",
+      "rate": 900
+    },
+    {
+      "from": "38132549#0",
+      "to": "712255014#1",
+      "rate": 180
+    },
+    {
+      "from": "146262490#0",
+      "to": "230626224#4",
+      "rate": 180
+    },
+    {
+      "from": "235398422#0",
+      "to": "712255014#1",
+      "rate": 180
+    }
+  ],
+  "peak_start": 300,
+  "peak_end": 1200,
+  "peak_multiplier": 2.5,
+  "closure_lane": "549560880#4_0",
+  "green_seconds": [
+    24,
+    42,
+    60
+  ],
+  "threshold": {
+    "high": 12,
+    "low": 5,
+    "windows": 2,
+    "min_interval": 90
+  }
+}

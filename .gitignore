@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Yerel OSM denemesi ve SUMO'nun ürettiği geçici çıktılar
+/sumo_network/selected_area/
+/sumo_network/bagdat_caddesi/edgeData.xml
+/sumo_network/bagdat_caddesi/stats.xml
+/sumo_network/bagdat_caddesi/tripinfos.xml
+/tmp/pdfs/
